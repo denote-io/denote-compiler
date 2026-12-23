@@ -5,7 +5,7 @@
     "kind": "source",
     "sourcePath": "plugins/compiler",
     "artifact": {
-      "url": "https://github.com/mbianchidev/denote/releases/download/v0.13.0/denote.compiler-0.1.0.tgz",
+      "url": "https://github.com/denote-io/denote/releases/download/v0.13.0/denote.compiler-0.1.0.tgz",
       "sha256": "439a9cfab97831fd3f124390c9e8d87c57384d118eca3c1e5e7865b8be33139c",
       "sizeBytes": 19135
     }
@@ -16,7 +16,7 @@
     "kind": "source",
     "sourcePath": "plugins/compiler",
     "artifact": {
-      "url": "https://github.com/mbianchidev/denote/releases/download/v1.0.0-rc.1/denote.compiler-0.1.1.tgz",
+      "url": "https://github.com/denote-io/denote/releases/download/v1.0.0-rc.1/denote.compiler-0.1.1.tgz",
       "sha256": "259420e83582ba0b8d4992f0014243cfc34abbb0ba86cd5d88c44138a130401d",
       "sizeBytes": 19142
     }
