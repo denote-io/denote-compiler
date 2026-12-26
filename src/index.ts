@@ -1,5 +1,6 @@
-import { parsePluginManifest, parseToolDiagnostics, type DenotePlugin } from "@denote/plugin-sdk";
+import { parsePluginManifest, type DenotePlugin } from "@denote/plugin-sdk";
 import manifestJson from "../plugin.json";
+import { parseBuildOutput } from "./buildOutput";
 
 const plugin: DenotePlugin = {
   manifest: parsePluginManifest(manifestJson),
@@ -10,7 +11,7 @@ const plugin: DenotePlugin = {
     const id = `${context.pluginId}.tools`;
     context.subscriptions.add(tooling.register({
       id, title: "Build and compiler", kind: "build", formats: ["unix", "msvc", "cargo-json"],
-      parse: parseToolDiagnostics,
+      parse: parseBuildOutput,
     }));
     context.subscriptions.add(sidebar.register({ id, title: "Build and compiler", content: "" }));
   },

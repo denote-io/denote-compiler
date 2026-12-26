@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "denote.compiler",
   "name": "Build and compiler",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Stream approved local builds and navigate compiler diagnostics tied to their source and run.",
   "publisher": { "name": "Denote", "url": "https://github.com/denote-io/denote" },
   "license": "MIT",
