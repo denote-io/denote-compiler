@@ -1,6 +1,6 @@
 {
   "name": "@denote/plugin-compiler",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "Stream approved local builds and navigate compiler diagnostics tied to their source and run.",
   "license": "MIT",

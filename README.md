@@ -2,6 +2,9 @@
 
 Stream approved local builds and navigate compiler diagnostics tied to their source and run.
 
+It also reads test reports in the same output (cargo test, go test, pytest,
+Vitest, Jest, and TAP) and lists failed tests as problems.
+
 This is an optional [Denote](https://github.com/denote-io/denote) plugin. Its
 user guide is [guide.md](guide.md); Denote shows the same guide in
 **Settings → Plugins**.
@@ -32,6 +35,40 @@ The build uses the [Denote plugin SDK](https://github.com/denote-io/denote-plugi
 and its `denote-plugin` command. It produces a single self-contained worker
 bundle and a reproducible archive with fixed file modes, no timestamps, and LF
 text. The pinned Vite and Rolldown versions keep archive bytes stable.
+
+## How it works
+
+The host runs the approved command and passes its output to the parser this
+plugin registers. `src/index.ts` registers it, and `src/buildOutput.ts` merges
+two sources of problems:
+
+- Compiler diagnostics come from the SDK parser for the selected format (Unix,
+  MSVC, or Cargo JSON), unchanged.
+- Test failures come from the runner parsers, which act only when the output
+  carries a runner's signature: `src/cargoTest.ts`, `src/goTest.ts`,
+  `src/pytest.ts`, `src/vitest.ts`, `src/jest.ts`, and `src/tap.ts`.
+
+`src/testRun.ts` holds the shared model. `src/documents.ts` maps a reported path
+to a captured document with the rules the SDK applies to compiler diagnostics.
+`src/testReport.ts` turns a run into problems (rule `test:<runner>`) and
+notices. Test failures are listed first, duplicates are dropped, and the list is
+capped at 1,000 problems. A failure without a location in the run's files is
+counted and named in a notice. All of it is pure and tested with synthetic
+output in `tests/`.
+
+## Not yet possible
+
+These parts of test support need host surfaces that plugin API 1 does not have:
+
+- **A test explorer tree.** The sidebar view is plain text and a tooling result
+  holds only problems and notices. It needs a tree view surface, or a test
+  result type in the tooling contract that carries passed and skipped tests.
+- **Re-running a single test.** The host runs only the approved command with its
+  saved arguments, and a plugin cannot start a process or change them. It needs
+  a way to run an approved command with a test filter argument.
+- **Debugging a test.** There is no debugger capability. It needs a debug
+  adapter surface that starts a test under a debugger and reports breakpoints
+  and stack frames.
 
 ## Release
 
